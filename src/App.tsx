@@ -376,6 +376,12 @@ function SiteFooter() {
           </p>
         </div>
       </div>
+      <div className="mx-auto max-w-6xl px-4 pb-5 sm:px-6">
+        <p className="text-[11px] leading-5 text-muted">
+          Algunos enlaces a herramientas externas pueden ser de afiliado, sin
+          costo extra para vos.
+        </p>
+      </div>
     </footer>
   );
 }
@@ -618,11 +624,6 @@ function RecommendedSection() {
           oficios, servicios y comercios. Cuando el enlace esté listo, el botón te lleva a Hotmart
           para ver el detalle y comprar con cobro seguro; mientras tanto, podés
           consultar por WhatsApp.
-        </p>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Algunos enlaces son de afiliado: si comprás, Tu Marca App puede
-          recibir una comisión, sin costo extra para vos. El cobro lo hace
-          Hotmart.
         </p>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {h.map((e) => {
