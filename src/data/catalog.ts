@@ -38,12 +38,20 @@ export const navLinks = [
   { href: "#a-medida", label: "A medida" },
 ];
 
-export type AppFilterId = "todas" | "belleza" | "comercios" | "proximamente";
+export type AppFilterId =
+  | "todas"
+  | "belleza"
+  | "servicios"
+  | "finanzas"
+  | "comercios"
+  | "proximamente";
 
 export const appFilters: { id: AppFilterId; label: string }[] = [
   { id: "todas", label: "Todas" },
-  { id: "belleza", label: "Belleza y Salones" },
-  { id: "comercios", label: "Comercios" },
+  { id: "belleza", label: "Estética y Salones" },
+  { id: "servicios", label: "Oficios y Servicios" },
+  { id: "finanzas", label: "Finanzas" },
+  { id: "comercios", label: "Comercios y Stock" },
   { id: "proximamente", label: "Próximamente" },
 ];
 
@@ -81,7 +89,7 @@ export const ownApps: OwnApp[] = [
     name: "Gestión & Contabilidad para Salones (PWA)",
     summary:
       "Anotá ingresos y gastos del día, calculá sola la comisión del salón y mandá el reporte por WhatsApp. Se instala en iPhone y Android, con guía paso a paso. Pensada para vivir en salon.tumarcaapp.com.",
-    categoryLabel: "Belleza y Salones",
+    categoryLabel: "Estética y Salones",
     filters: ["belleza", "proximamente"],
     status: "Próximamente en Hotmart",
     featured: true,
@@ -101,51 +109,11 @@ export const ownApps: OwnApp[] = [
     demoUrl: "",
   },
   {
-    id: "catalogo-whatsapp",
-    name: "Catálogo + Pedidos por WhatsApp",
-    summary:
-      "Mostrá tus productos con fotos y precios, y recibí el pedido armado directo en WhatsApp. Ideal para comercios que venden por Instagram.",
-    categoryLabel: "Comercios",
-    filters: ["comercios", "proximamente"],
-    status: "Próximamente · también a medida",
-    highlights: [
-      "Catálogo simple, pensado para el celular",
-      "Pedido listo para enviar por WhatsApp",
-      "Se puede adaptar a tu marca y tus productos",
-    ],
-    ctaLabel: "Consultar por WhatsApp",
-    whatsappMessage:
-      "Hola Esteban, me interesa el Catálogo + Pedidos por WhatsApp de Tu Marca App. ¿Me contás más?",
-    // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
-    hotmartUrl: "",
-    demoUrl: "",
-  },
-  {
-    id: "barberia-caja",
-    name: "Caja y Turnos para Barberías",
-    summary:
-      "Controlá la caja del día y los turnos sin planillas. Pensada para barberías que quieren orden sin complicarse.",
-    categoryLabel: "Belleza y Salones",
-    filters: ["belleza", "proximamente"],
-    status: "Próximamente · también a medida",
-    highlights: [
-      "Caja diaria con totales claros",
-      "Turnos del día en una sola pantalla",
-      "Se puede personalizar con tu marca",
-    ],
-    ctaLabel: "Consultar por WhatsApp",
-    whatsappMessage:
-      "Hola Esteban, me interesa la app Caja y Turnos para Barberías de Tu Marca App. ¿Me contás más?",
-    // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
-    hotmartUrl: "",
-    demoUrl: "",
-  },
-  {
     id: "agenda-turnos",
     name: "Agenda de Turnos para Estética y Manicuría (PWA)",
     summary:
-      "Organizá los turnos de la semana, evitá superposiciones y mandá recordatorios por WhatsApp. Pensada para manicuristas, lashistas y centros de estética.",
-    categoryLabel: "Belleza y Salones",
+      "Organizá los turnos de la semana, evitá superposiciones y mandá recordatorios por WhatsApp. Pensada para manicuristas, lashistas, barberías y centros de estética.",
+    categoryLabel: "Estética y Salones",
     filters: ["belleza", "proximamente"],
     status: "Próximamente",
     highlights: [
@@ -162,11 +130,74 @@ export const ownApps: OwnApp[] = [
     demoUrl: "",
   },
   {
+    id: "jardineria-presupuestos",
+    name: "Presupuestos y Clientes para Jardineros (PWA)",
+    summary:
+      "Armá presupuestos claros, organizá los recorridos y los clientes recurrentes, y mandá el cobro por WhatsApp. Pensada para jardineros y mantenimiento de espacios verdes.",
+    categoryLabel: "Jardinería y Espacios Verdes",
+    filters: ["servicios", "proximamente"],
+    status: "Próximamente · también a medida",
+    highlights: [
+      "Presupuesto listo para enviar por WhatsApp",
+      "Clientes recurrentes y recorridos de la semana",
+      "Registro de trabajos hechos y cobros pendientes",
+      "Se instala en el celular y funciona en el terreno",
+    ],
+    ctaLabel: "Consultar por WhatsApp",
+    whatsappMessage:
+      "Hola Esteban, me interesa la app Presupuestos y Clientes para Jardineros (PWA) de Tu Marca App. ¿Me contás más?",
+    // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
+    hotmartUrl: "",
+    demoUrl: "",
+  },
+  {
+    id: "tecnicos-ordenes",
+    name: "Órdenes de Trabajo para Técnicos (PWA)",
+    summary:
+      "Anotá cada orden de trabajo, agendá las visitas a domicilio y hacé seguimiento de presupuestos y reparaciones. Para técnicos de mantenimiento, electricistas, sanitarios, refrigeración y servicios a domicilio.",
+    categoryLabel: "Técnicos y Mantenimiento",
+    filters: ["servicios", "proximamente"],
+    status: "Próximamente · también a medida",
+    highlights: [
+      "Órdenes de trabajo con estado: pendiente, en curso o terminada",
+      "Agenda de visitas y datos de cada cliente",
+      "Presupuestos y seguimiento por WhatsApp",
+      "Historial de trabajos por cliente",
+    ],
+    ctaLabel: "Consultar por WhatsApp",
+    whatsappMessage:
+      "Hola Esteban, me interesa la app Órdenes de Trabajo para Técnicos (PWA) de Tu Marca App. ¿Me contás más?",
+    // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
+    hotmartUrl: "",
+    demoUrl: "",
+  },
+  {
+    id: "economia-finanzas",
+    name: "Economía Personal y del Negocio (PWA)",
+    summary:
+      "Controlá gastos e ingresos, separá lo personal de lo del negocio y seguí tus metas mensuales. Para ordenar tus números sin planillas complicadas.",
+    categoryLabel: "Finanzas",
+    filters: ["finanzas", "proximamente"],
+    status: "Próximamente · también a medida",
+    highlights: [
+      "Gastos e ingresos por categoría",
+      "Cuentas personales y del negocio por separado",
+      "Metas mensuales y resumen del mes",
+      "Reportes simples para compartir por WhatsApp",
+    ],
+    ctaLabel: "Consultar por WhatsApp",
+    whatsappMessage:
+      "Hola Esteban, me interesa la app Economía Personal y del Negocio (PWA) de Tu Marca App. ¿Me contás más?",
+    // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
+    hotmartUrl: "",
+    demoUrl: "",
+  },
+  {
     id: "stock-comercio",
     name: "Stock y Ventas para Pequeños Comercios (PWA)",
     summary:
-      "Llevá el control de lo que entra y sale del local, con alertas de poco stock y el total vendido del día, sin planillas complicadas.",
-    categoryLabel: "Comercios",
+      "Llevá el control de lo que entra y sale del local, con alertas de poco stock y el total vendido del día, sin planillas complicadas. Para comercios, ferias y emprendedores.",
+    categoryLabel: "Comercios y Stock",
     filters: ["comercios", "proximamente"],
     status: "Próximamente · también a medida",
     highlights: [
@@ -178,6 +209,26 @@ export const ownApps: OwnApp[] = [
     ctaLabel: "Consultar por WhatsApp",
     whatsappMessage:
       "Hola Esteban, me interesa la app Stock y Ventas para Pequeños Comercios (PWA) de Tu Marca App. ¿Me contás más?",
+    // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
+    hotmartUrl: "",
+    demoUrl: "",
+  },
+  {
+    id: "catalogo-whatsapp",
+    name: "Catálogo + Pedidos por WhatsApp",
+    summary:
+      "Mostrá tus productos o servicios con fotos y precios, y recibí el pedido armado directo en WhatsApp. Ideal para comercios, emprendedores y oficios que venden por Instagram.",
+    categoryLabel: "Comercios y Stock",
+    filters: ["comercios", "proximamente"],
+    status: "Próximamente · también a medida",
+    highlights: [
+      "Catálogo simple, pensado para el celular",
+      "Pedido listo para enviar por WhatsApp",
+      "Se puede adaptar a tu marca y tus productos",
+    ],
+    ctaLabel: "Consultar por WhatsApp",
+    whatsappMessage:
+      "Hola Esteban, me interesa el Catálogo + Pedidos por WhatsApp de Tu Marca App. ¿Me contás más?",
     // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
     hotmartUrl: "",
     demoUrl: "",
@@ -209,11 +260,87 @@ export interface RecommendedItem {
 // ---------------------------------------------------------------------------
 export const recommended: RecommendedItem[] = [
   {
+    id: "ejemplo-finanzas",
+    isPlaceholder: true,
+    title: "Finanzas personales y del pequeño negocio",
+    category: "Finanzas",
+    audience:
+      "Para quien quiere ordenar gastos, ingresos y metas, en casa o en su emprendimiento.",
+    benefits: [
+      "Cómo armar un presupuesto mensual simple",
+      "Separar la plata personal de la del negocio",
+      "Lenguaje directo, sin jerga de contador",
+    ],
+    priceLabel: "Consultá disponibilidad",
+    ctaLabel: "Consultar por WhatsApp",
+    whatsappMessage:
+      "Hola Esteban, quiero consultar por \"Finanzas personales y del pequeño negocio\".",
+    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
+    hotmartUrl: "",
+  },
+  {
+    id: "gestion-stock-emprendedores",
+    isPlaceholder: true,
+    title: "Gestión de stock e inventario para emprendedores",
+    category: "Stock y Ventas",
+    audience:
+      "Para comercios y emprendedores que quieren saber qué tienen, qué se vende y qué reponer.",
+    benefits: [
+      "Control de entradas, salidas e inventario",
+      "Cómo calcular precios y márgenes",
+      "Plantillas prácticas para empezar hoy",
+    ],
+    priceLabel: "Consultá disponibilidad",
+    ctaLabel: "Consultar por WhatsApp",
+    whatsappMessage:
+      "Hola Esteban, quiero consultar por \"Gestión de stock e inventario para emprendedores\".",
+    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
+    hotmartUrl: "",
+  },
+  {
+    id: "ejemplo-whatsapp",
+    isPlaceholder: true,
+    title: "Presupuestos y atención por WhatsApp para oficios",
+    category: "Ventas",
+    audience:
+      "Para jardineros, técnicos y prestadores de servicios que pasan el día atendiendo consultas por el celular.",
+    benefits: [
+      "Presupuestos claros que ayudan a cerrar el trabajo",
+      "Respuestas más rápidas y ordenadas",
+      "Seguimiento de clientes y cobros pendientes",
+    ],
+    priceLabel: "Consultá disponibilidad",
+    ctaLabel: "Consultar por WhatsApp",
+    whatsappMessage:
+      "Hola Esteban, quiero consultar por \"Presupuestos y atención por WhatsApp para oficios\".",
+    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
+    hotmartUrl: "",
+  },
+  {
+    id: "plantillas-belleza",
+    isPlaceholder: true,
+    title: "Plantillas de contenido para belleza, oficios y servicios",
+    category: "Plantillas",
+    audience:
+      "Para salones, manicuristas, jardineros, técnicos y profesionales que quieren publicar lindo sin perder tiempo.",
+    benefits: [
+      "Posts e historias editables con tu marca",
+      "Ideas de promociones, trabajos realizados y turnos disponibles",
+      "Listas para usar desde el celular",
+    ],
+    priceLabel: "Consultá disponibilidad",
+    ctaLabel: "Solicitar acceso",
+    whatsappMessage:
+      "Hola Esteban, quiero solicitar acceso a las \"Plantillas de contenido para belleza, oficios y servicios\".",
+    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
+    hotmartUrl: "",
+  },
+  {
     id: "ejemplo-instagram",
     isPlaceholder: true,
     title: "Ventas por Instagram para negocios locales",
     category: "Marketing",
-    audience: "Para quien vende por redes y quiere mensajes que cierren.",
+    audience: "Para quien vende productos o servicios por redes y quiere mensajes que cierren.",
     benefits: [
       "Ideas claras para publicar y responder",
       "Pensado para emprendedores, sin vueltas técnicas",
@@ -223,100 +350,6 @@ export const recommended: RecommendedItem[] = [
     ctaLabel: "Consultar por WhatsApp",
     whatsappMessage:
       "Hola Esteban, quiero consultar por el curso/herramienta \"Ventas por Instagram para negocios locales\".",
-    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
-    hotmartUrl: "",
-  },
-  {
-    id: "ejemplo-finanzas",
-    isPlaceholder: true,
-    title: "Ordená los números de tu comercio",
-    category: "Negocios",
-    audience: "Para dueños de local que quieren ver qué entra y qué sale.",
-    benefits: [
-      "Hábitos simples de caja y control",
-      "Lenguaje directo, sin jerga de contador",
-      "Compra y entrega a cargo de Hotmart",
-    ],
-    priceLabel: "Consultá disponibilidad",
-    ctaLabel: "Consultar por WhatsApp",
-    whatsappMessage:
-      "Hola Esteban, quiero consultar por \"Ordená los números de tu comercio\".",
-    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
-    hotmartUrl: "",
-  },
-  {
-    id: "ejemplo-whatsapp",
-    isPlaceholder: true,
-    title: "Atención al cliente por WhatsApp",
-    category: "Ventas",
-    audience:
-      "Para quien atiende pedidos y consultas todo el día por el celular.",
-    benefits: [
-      "Respuestas más rápidas y ordenadas",
-      "Útil para salones, tiendas y servicios",
-      "Herramienta o curso con entrega digital",
-    ],
-    priceLabel: "Consultá disponibilidad",
-    ctaLabel: "Consultar por WhatsApp",
-    whatsappMessage:
-      "Hola Esteban, quiero consultar por \"Atención al cliente por WhatsApp\".",
-    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
-    hotmartUrl: "",
-  },
-  {
-    id: "plantillas-belleza",
-    isPlaceholder: true,
-    title: "Plantillas de contenido para belleza y servicios",
-    category: "Plantillas",
-    audience:
-      "Para salones, manicuristas y profesionales que quieren publicar lindo sin perder tiempo.",
-    benefits: [
-      "Posts e historias editables con tu marca",
-      "Ideas de promociones y turnos disponibles",
-      "Listas para usar desde el celular",
-    ],
-    priceLabel: "Consultá disponibilidad",
-    ctaLabel: "Solicitar acceso",
-    whatsappMessage:
-      "Hola Esteban, quiero solicitar acceso a las \"Plantillas de contenido para belleza y servicios\".",
-    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
-    hotmartUrl: "",
-  },
-  {
-    id: "tienda-online-emprendedores",
-    isPlaceholder: true,
-    title: "Primeros pasos para vender online",
-    category: "E-commerce",
-    audience:
-      "Para emprendedores que quieren pasar de vender por mensajes a tener una tienda ordenada.",
-    benefits: [
-      "Cómo armar tu catálogo y tus precios",
-      "Cobros, envíos y atención al cliente",
-      "Guía práctica paso a paso",
-    ],
-    priceLabel: "Consultá disponibilidad",
-    ctaLabel: "Consultar por WhatsApp",
-    whatsappMessage:
-      "Hola Esteban, quiero consultar por \"Primeros pasos para vender online\".",
-    // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
-    hotmartUrl: "",
-  },
-  {
-    id: "productividad-emprendedores",
-    isPlaceholder: true,
-    title: "Organización y productividad para emprendedores",
-    category: "Productividad",
-    audience:
-      "Para quien lleva su negocio solo y necesita ordenar tareas, clientes y tiempos.",
-    benefits: [
-      "Planificación semanal simple",
-      "Plantillas para seguir clientes y pedidos",
-      "Rutinas para trabajar con menos estrés",
-    ],
-    priceLabel: "Próximamente",
-    ctaLabel: "Consultar por WhatsApp",
-    whatsappMessage:
-      "Hola Esteban, quiero consultar por \"Organización y productividad para emprendedores\".",
     // ↓ Pegá aquí el Hotlink de Hotmart (propio o de afiliado).
     hotmartUrl: "",
   },

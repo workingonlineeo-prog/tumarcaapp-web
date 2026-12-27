@@ -35,7 +35,9 @@ function AppsSection() {
             <p className="mt-3 text-base leading-7 text-slate">
               Aplicaciones pensadas para el celular: se instalan, se usan en el
               día a día y más adelante también pueden llegar como apps nativas
-              para iPhone y Android.
+              para iPhone y Android. Para salones y estética, jardinería,
+              técnicos y servicios a domicilio, finanzas personales y del
+              negocio, y stock de comercios.
             </p>
           </div>
         </div>
@@ -187,9 +189,10 @@ function CustomSection() {
           Soluciones digitales a medida
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-white/75">
-          Si tu negocio necesita una app, una web o un catálogo con WhatsApp, lo
-          armamos con tu marca y lo ves funcionando en el celular antes de
-          lanzarlo.
+          Si tu salón, tu servicio de jardinería, tu trabajo técnico, tu
+          comercio o tus finanzas necesitan una app, una web o un catálogo con
+          WhatsApp, lo armamos con tu marca y lo ves funcionando en el celular
+          antes de lanzarlo.
         </p>
         <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {_.map((e) => (
@@ -246,7 +249,7 @@ function CustomSection() {
             data-testid="business-type"
             value={n}
             onChange={(e) => r(e.target.value)}
-            placeholder="Ejemplo: salón de uñas, almacén, barbería"
+            placeholder="Ejemplo: salón de uñas, jardinería, técnico, almacén"
             className="mt-2 w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm text-ink outline-none ring-violet/30 placeholder:text-muted focus:border-violet focus:ring-4"
           />
           <div className="mt-5 rounded-2xl bg-paper p-4">
@@ -478,16 +481,18 @@ function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
         <div>
           <p className="inline-flex rounded-full bg-violet-soft px-3 py-1 text-[11px] font-extrabold tracking-[0.14em] text-violet">
-            SOLUCIONES DIGITALES PARA NEGOCIOS Y EMPRENDEDORES
+            SOLUCIONES DIGITALES PARA OFICIOS, SERVICIOS, COMERCIOS Y FINANZAS
           </p>
           <h1 className="mt-4 max-w-xl font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-ink sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
             Apps listas para instalar, herramientas elegidas y desarrollo a
-            medida.
+            medida para tu rubro.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-slate sm:mt-5 sm:text-lg">
             En Tu Marca App encontrás aplicaciones propias para iPhone y
-            Android, cursos y herramientas que recomendamos, y soluciones hechas
-            para tu negocio cuando necesitás algo con tu marca.
+            Android, cursos y herramientas que recomendamos, y soluciones a
+            medida. Para estética y salones, jardineros, técnicos de
+            mantenimiento, economía personal y de negocios, stock y ventas de
+            comercios.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row">
             <a
@@ -609,8 +614,8 @@ function RecommendedSection() {
           Recomendados para hacer crecer tu negocio
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-slate">
-          Una selección de herramientas, plantillas y cursos para emprendedores y
-          negocios. Cuando el enlace esté listo, el botón te lleva a Hotmart
+          Una selección de herramientas, plantillas y cursos para emprendedores,
+          oficios, servicios y comercios. Cuando el enlace esté listo, el botón te lleva a Hotmart
           para ver el detalle y comprar con cobro seguro; mientras tanto, podés
           consultar por WhatsApp.
         </p>
