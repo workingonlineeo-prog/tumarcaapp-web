@@ -55,6 +55,19 @@ export const appFilters: { id: AppFilterId; label: string }[] = [
   { id: "proximamente", label: "Próximamente" },
 ];
 
+export interface SalonDetails {
+  url: string;
+  icon: string;
+  screenshot: string;
+  screenshotAlt: string;
+  plans: {
+    name: string;
+    price: string;
+    description: string;
+    features: string[];
+  }[];
+}
+
 export interface OwnApp {
   id: string;
   name: string;
@@ -72,7 +85,8 @@ export interface OwnApp {
    * HOTLINK DE HOTMART (producto propio). Dejar "" hasta tenerlo.
    * Con valor, el botón pasa a "Ver en Hotmart" y enlaza aquí.
    */
-  hotmartUrl: string;
+  hotmartUrl?: string;
+  salon?: SalonDetails;
   /**
    * Demo propia opcional (solo dominios de Tu Marca App, ej. salon.tumarcaapp.com).
    * Dejar "" si todavía no está publicada.
@@ -85,49 +99,52 @@ export interface OwnApp {
 // ---------------------------------------------------------------------------
 export const ownApps: OwnApp[] = [
   {
-    id: "salon-gestion",
-    name: "Gestión & Contabilidad para Salones (PWA)",
+    id: "salon-estetica-pro",
+    name: "Salón Estética Pro",
     summary:
-      "Anotá ingresos y gastos del día, calculá sola la comisión del salón y mandá el reporte por WhatsApp. Se instala en iPhone y Android, con guía paso a paso. Pensada para vivir en salon.tumarcaapp.com.",
+      "Organizá tus turnos, clientas y caja desde el celular. Compartí tu link de reservas personalizado en WhatsApp o Instagram para que tus clientas reserven a cualquier hora, sin crear una cuenta.",
     categoryLabel: "Estética y Salones",
-    filters: ["belleza", "proximamente"],
-    status: "Próximamente en Hotmart",
-    featured: true,
+    filters: ["belleza"],
+    status: "Disponible",
     highlights: [
-      "Ingresos y gastos del día, claros y al toque",
-      "Cálculo automático de la comisión del salón",
-      "Reportes PNG y PDF, día por día, listos para WhatsApp",
-      "Sigue andando aunque no haya internet",
-      "Instalación guiada en iPhone y Android",
+      "Recordatorios por WhatsApp: la app prepara el mensaje y vos lo enviás",
+      "Se instala en iPhone y Android",
+      "En español, portugués e inglés",
     ],
-    ctaLabel: "Consultar por WhatsApp",
+    ctaLabel: "Probar 30 días gratis",
     whatsappMessage:
-      "Hola Esteban, quiero consultar por la app Gestión & Contabilidad para Salones (PWA) de Tu Marca App.",
-    // ↓ Pegá aquí el Hotlink de Hotmart de este producto cuando esté publicado.
-    hotmartUrl: "",
-    // Demo propia: salon.tumarcaapp.com (activar cuando la PWA esté publicada ahí).
-    demoUrl: "",
-  },
-  {
-    id: "agenda-turnos",
-    name: "Agenda de Turnos para Estética y Manicuría (PWA)",
-    summary:
-      "Organizá los turnos de la semana, evitá superposiciones y mandá recordatorios por WhatsApp. Pensada para manicuristas, lashistas, barberías y centros de estética.",
-    categoryLabel: "Estética y Salones",
-    filters: ["belleza", "proximamente"],
-    status: "Próximamente",
-    highlights: [
-      "Vista diaria y semanal de tus turnos",
-      "Ficha simple de cada clienta y su servicio",
-      "Recordatorio listo para enviar por WhatsApp",
-      "Se instala en el celular como una app",
-    ],
-    ctaLabel: "Solicitar acceso",
-    whatsappMessage:
-      "Hola Esteban, quiero solicitar acceso a la Agenda de Turnos para Estética y Manicuría (PWA) de Tu Marca App.",
-    // ↓ Pegá aquí el Hotlink de Hotmart cuando esté publicado.
-    hotmartUrl: "",
-    demoUrl: "",
+      "Hola Esteban, quiero consultar por Salón Estética Pro de Tu Marca App.",
+    salon: {
+      url: "https://salon.tumarcaapp.com/",
+      icon: "apps/salon-estetica-pro-icon.webp",
+      screenshot: "apps/salon-estetica-pro-agenda.webp",
+      screenshotAlt:
+        "Agenda diaria de Salón Estética Pro con datos de ejemplo de Studio Aurora",
+      plans: [
+        {
+          name: "Individual",
+          price: "$129",
+          description: "Para trabajar sola en tu estudio o a domicilio.",
+          features: [
+            "Agenda diaria y semanal, servicios y link de reservas online",
+            "Recordatorios por WhatsApp",
+            "Caja, gastos y reportes en PDF, JPG y CSV",
+            "Respaldo en la nube",
+          ],
+        },
+        {
+          name: "Salón Pro",
+          price: "$299",
+          description: "Para organizar un equipo de especialistas.",
+          features: [
+            "Todo lo incluido en el plan Individual",
+            "Múltiples especialistas y calendario compartido",
+            "Aportes al salón por especialista",
+            "Gráficos de ganancias concretadas y por ingresar",
+          ],
+        },
+      ],
+    },
   },
   {
     id: "jardineria-presupuestos",
@@ -393,8 +410,8 @@ export const faqs = [
     a: "Sí. Las apps propias se instalan desde el navegador en iPhone y Android, con una guía simple. No hace falta pasar por una tienda de aplicaciones para empezar.",
   },
   {
-    q: "Si compro en Hotmart, ¿cómo recibo el producto?",
-    a: "Hotmart te cobra de forma segura y te entrega el acceso digital. Revisá el correo que usaste en la compra: ahí llega el enlace para entrar.",
+    q: "¿Cómo se paga?",
+    a: "Depende de lo que elijas. Las apps propias, como Salón Estética Pro, se pagan con Mercado Pago, con tarjeta de crédito o saldo de Mercado Pago. Los productos digitales seleccionados se compran en Hotmart, que te cobra de forma segura y te manda el acceso al correo de la compra. Los trabajos a medida se coordinan por WhatsApp.",
   },
   {
     q: "¿Cómo pido un presupuesto a medida?",
@@ -402,14 +419,14 @@ export const faqs = [
   },
   {
     q: "¿Hay cuotas mensuales ocultas?",
-    a: "No. Las apps propias se presentan con precio claro en Hotmart cuando estén a la venta. Un trabajo a medida se cotiza antes de empezar, sin sorpresas después.",
+    a: "No. Salón Estética Pro ya está disponible: en Uruguay la probás 30 días gratis sin tarjeta y, si decidís continuar, pagás una suscripción mensual automática con Mercado Pago ($129/mes Individual o $299/mes Salón Pro). Las demás apps propias van a mostrar su precio claro antes de la venta. Un trabajo a medida se cotiza antes de empezar, sin sorpresas después.",
   },
 ];
 
 export const heroBadges = [
   "iPhone y Android",
   "Instalación guiada",
-  "Cobro seguro vía Hotmart",
+  "Pagás con Mercado Pago",
   "Atención directa por WhatsApp",
 ];
 

@@ -1,4 +1,5 @@
 import React from "react";
+import SalonCard from "./SalonCard";
 import {
   site as d,
   navLinks as f,
@@ -64,7 +65,10 @@ function AppsSection() {
           })}
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {n.map((e) => (
+          {n.map((e) =>
+            e.salon ? (
+              <SalonCard app={e} key={e.id} />
+            ) : (
             <article
               data-testid={`app-card-${e.id}`}
               data-filters={e.filters.join(` `)}
@@ -160,7 +164,8 @@ function AppsSection() {
                 ) : null}
               </div>
             </article>
-          ))}
+            )
+          )}
         </div>
       </div>
     </section>
