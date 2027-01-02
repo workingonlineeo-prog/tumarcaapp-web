@@ -80,3 +80,67 @@
   .salon-preview img { max-width: 280px; }
   .salon-buttons { justify-content: flex-start; }
 }
+
+/* Botón principal de Salón Estética Pro en la portada */
+#inicio .hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "copy" "actions" "badges" "phone";
+  gap: 22px;
+  padding-top: 24px;
+}
+#inicio .hero-copy { grid-area: copy; text-align: center; min-width: 0; }
+#inicio .hero-copy h1,
+#inicio .hero-copy > p:not(:first-child) { margin-left: auto; margin-right: auto; }
+#inicio .hero-badges { grid-area: badges; justify-content: center; align-self: start; }
+#inicio .hero-actions { grid-area: actions; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+#inicio .hero-layout > :last-child { grid-area: phone; }
+.hero-salon { width: 100%; max-width: 460px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+#inicio .hero-salon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 24px;
+  color: #fff;
+  background-image: linear-gradient(120deg, #7c3aed 0%, #8b5cf6 100%);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 12px 28px rgb(124 58 237 / .32), 0 0 0 5px #f3eeff;
+}
+#inicio .hero-salon-button:hover { background-image: linear-gradient(120deg, #6d28d9 0%, #7c3aed 100%); }
+.hero-salon-subtitle { color: #0b0a14; font-size: .85rem; line-height: 1.4; font-weight: 600; }
+.hero-secondary { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+.hero-secondary a { flex: 1 1 140px; max-width: 230px; }
+
+@media (max-width: 639px) {
+  .hero-secondary a { padding-left: 10px; padding-right: 10px; font-size: .8rem; }
+  #inicio .hero-copy h1 { font-size: 2rem; }
+}
+@media (min-width: 1024px) {
+  #inicio .hero-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas:
+      "copy phone"
+      "badges phone"
+      "actions actions";
+    gap: 24px 48px;
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+  #inicio .hero-copy { text-align: left; }
+  #inicio .hero-copy h1 { font-size: 3rem; max-width: none; margin-left: 0; }
+  #inicio .hero-copy > p:not(:first-child) { margin-left: 0; max-width: 600px; }
+  #inicio .hero-badges { justify-content: flex-start; }
+  #inicio .hero-copy { align-self: end; }
+  #inicio .hero-actions { gap: 18px; padding-top: 26px; border-top: 1px solid #e6e4ef; }
+  #inicio .hero-salon-button { min-height: 64px; font-size: 1.25rem; }
+}
+
+@media (max-width: 359px) {
+  #inicio .hero-salon-button { padding-left: 10px; padding-right: 10px; gap: 6px; font-size: .95rem; }
+}
