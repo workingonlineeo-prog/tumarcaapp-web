@@ -489,8 +489,8 @@ function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden bg-white">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top_right,_#f3eeff,_transparent_55%)]" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
-        <div>
+      <div className="hero-layout relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
+        <div className="hero-copy">
           <p className="inline-flex rounded-full bg-violet-soft px-3 py-1 text-[11px] font-extrabold tracking-[0.14em] text-violet">
             SOLUCIONES DIGITALES PARA OFICIOS, SERVICIOS, COMERCIOS Y FINANZAS
           </p>
@@ -505,10 +505,22 @@ function Hero() {
             mantenimiento, economía personal y de negocios, stock y ventas de
             comercios.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row">
+        </div>
+        <div className="hero-actions">
+          <div className="hero-salon">
+            <a
+              href="https://salon.tumarcaapp.com/?ref=web"
+              className="btn-brand hero-salon-button rounded-full transition hover:btn-brand-hover"
+            >
+              <span>Probá Salón Estética Pro</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <p className="hero-salon-subtitle">30 días gratis · sin tarjeta</p>
+          </div>
+          <div className="hero-secondary">
             <a
               href="#apps"
-              className="btn-brand inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-bold shadow-sm transition hover:btn-brand-hover"
+              className="inline-flex items-center justify-center rounded-full border border-line bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:border-ink"
             >
               Explorar soluciones
             </a>
@@ -519,17 +531,17 @@ function Hero() {
               Pedir mi app a medida
             </a>
           </div>
-          <ul className="mt-5 flex flex-wrap gap-2 sm:mt-7">
-            {se.map((e) => (
-              <li
-                className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-slate"
-                key={e}
-              >
-                {e}
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul className="hero-badges flex flex-wrap gap-2">
+          {se.map((e) => (
+            <li
+              className="rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-slate"
+              key={e}
+            >
+              {e}
+            </li>
+          ))}
+        </ul>
         <PhoneMockup />
       </div>
     </section>
